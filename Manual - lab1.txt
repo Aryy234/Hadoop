@@ -1,0 +1,126 @@
+# Universidad Central del Ecuador
+
+## Facultad de Ingeniería y Ciencias Aplicadas
+
+### Carrera de Computación
+
+---
+
+# Laboratorio 1: Instalación y Características Fundamentales de Hadoop
+
+**Materia:** Taller 1
+**Periodo:** 2025 - 2026
+
+---
+
+## Introducción a Hadoop
+
+Apache Hadoop es una plataforma de software de código abierto destinada al procesamiento distribuido de grandes volúmenes de datos mediante clusters de computadores. Su arquitectura posibilita el almacenamiento eficiente y la ejecución de procesos en paralelo, constituyendo una herramienta esencial para el análisis de Big Data.
+
+---
+
+## Características Fundamentales de Hadoop
+
+* **HDFS (Hadoop Distributed File System):** Sistema de archivos distribuido que posibilita el almacenamiento de grandes volúmenes de datos en distintos nodos.
+* **MapReduce:** Modelo de programación orientado al procesamiento de datos de manera paralela y distribuida.
+* **YARN (Yet Another Resource Negotiator):** Sistema para la gestión de recursos y la planificación de tareas.
+* **Alta escalabilidad:** Permite incrementar la capacidad del cluster añadiendo nuevos nodos con facilidad.
+* **Tolerancia a fallos:** Replica los datos en múltiples nodos para asegurar la disponibilidad y confiabilidad.
+
+---
+
+## Requisitos Previos
+
+* Tener instalado Docker
+
+---
+
+## Paso 1: Construcción de la imagen de Hadoop con Docker
+
+1. Tener instalado Docker en el computador.
+2. Crear un directorio donde se almacenen los archivos de configuración para crear la imagen de Hadoop.
+3. Dentro del directorio se deberá tener los siguientes archivos y subcarpetas:
+
+### Hadoop
+
+#### hadoop-conf
+
+* core-site.xml
+* hadoop-env.sh
+* hdfs-site.xml
+* log4j.properties
+* mapred-site.xml
+* workers
+* yarn-site.xml
+
+#### Otros archivos del proyecto
+
+* docker-compose.yml
+* Dockerfile
+
+4. Construir la imagen Docker con el comando:
+
+```bash
+docker build -t <nombre-imagen> .
+```
+
+---
+
+## Paso 2: Levantar los contenedores
+
+Una vez que todos los archivos de configuración se encuentren debidamente configurados, levantar los contenedores con el comando:
+
+```bash
+docker compose up -d
+```
+
+---
+
+## Paso 3: Ingresar a la imagen principal de Docker
+
+Ingresar al contenedor namenode con:
+
+```bash
+docker exec -it namenode bash
+```
+
+---
+
+## Paso 4: Inicializar el sistema de archivos distribuido
+
+En caso de que el sistema de archivos Hadoop no se haya inicializado correctamente, ejecutar:
+
+```bash
+hdfs namenode -format
+start-dfs.sh
+start-yarn.sh
+```
+
+---
+
+## Paso 5: Probar Hadoop
+
+| Acción                             | Comando                                                          |
+| ---------------------------------- | ---------------------------------------------------------------- |
+| Crear un directorio                | `hdfs dfs -mkdir /input`                                         |
+| Copiar un archivo local a HDFS     | `echo "Hola Hadoop" > test.txt && hdfs dfs -put test.txt /input` |
+| Listar archivos en HDFS            | `hdfs dfs -ls /input`                                            |
+| Leer un archivo desde HDFS         | `hdfs dfs -cat /input/test.txt`                                  |
+| Ver el uso del sistema de archivos | `hdfs dfsadmin -report`                                          |
+
+---
+
+## Tarea
+
+1. Generar un archivo con palabras aleatorias de más de 1GB.
+2. Crear otro directorio en HDFS.
+3. Subir el archivo generado al sistema de archivos de Hadoop.
+4. Ejecutar la función MapReduce de Hadoop para conteo de palabras.
+5. Documentar todo el proceso de construcción y ejecución de la infraestructura (con capturas de pantalla).
+6. En el documento agregar marco teórico de Hadoop y conceptos.
+7. Agregar una explicación de cada comando: por qué y para qué se utiliza.
+8. Adjuntar todos los archivos de construcción e implementación.
+
+---
+
+**Fecha de entrega:** Martes 25 de noviembre de 2025 hasta las 12:00 pm

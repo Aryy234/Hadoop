@@ -1,0 +1,64 @@
+version: '3.8'
+
+services:
+  namenode:
+    image: hadoop-custom-image:latest
+    container_name: namenode
+    hostname: namenode
+    ports:
+      - "9870:9870"  # HDFS NameNode Web UI
+      - "9000:9000"  # HDFS NameNode IPC
+      - "8088:8088"  # YARN ResourceManager Web UI
+    volumes:
+      - namenode_data:/hadoop/dfs/name
+      - ./hadoop-conf/core-site.xml:/usr/local/hadoop/etc/hadoop/core-site.xml
+      - ./hadoop-conf/hdfs-site.xml:/usr/local/hadoop/etc/hadoop/hdfs-site.xml
+      - ./hadoop-conf/yarn-site.xml:/usr/local/hadoop/etc/hadoop/yarn-site.xml
+      - ./hadoop-conf/workers:/usr/local/hadoop/etc/hadoop/workers
+      - ./hadoop-conf/hadoop-env.sh:/usr/local/hadoop/etc/hadoop/hadoop-env.sh
+    networks:
+      - hadoop_network
+    environment:
+      - CLUSTER_NAME=hadoop-cluster
+    command: /usr/local/bin/start-hadoop.sh
+
+  datanode1:
+    image: hadoop-custom-image:latest
+    container_name: datanode1
+    hostname: datanode1
+    depends_on:
+      - namenode
+    volumes:
+      - datanode1_data:/hadoop/dfs/data
+      - ./hadoop-conf/core-site.xml:/usr/local/hadoop/etc/hadoop/core-site.xml
+      - ./hadoop-conf/hdfs-site.xml:/usr/local/hadoop/etc/hadoop/hdfs-site.xml
+      - ./hadoop-conf/yarn-site.xml:/usr/local/hadoop/etc/hadoop/yarn-site.xml
+      - ./hadoop-conf/hadoop-env.sh:/usr/local/hadoop/etc/hadoop/hadoop-env.sh
+    networks:
+      - hadoop_network
+    command: /usr/local/bin/start-hadoop.sh
+
+  datanode2:
+    image: hadoop-custom-image:latest
+    container_name: datanode2
+    hostname: datanode2
+    depends_on:
+      - namenode
+    volumes:
+      - datanode2_data:/hadoop/dfs/data
+      - ./hadoop-conf/core-site.xml:/usr/local/hadoop/etc/hadoop/core-site.xml
+      - ./hadoop-conf/hdfs-site.xml:/usr/local/hadoop/etc/hadoop/hdfs-site.xml
+      - ./hadoop-conf/yarn-site.xml:/usr/local/hadoop/etc/hadoop/yarn-site.xml
+      - ./hadoop-conf/hadoop-env.sh:/usr/local/hadoop/etc/hadoop/hadoop-env.sh
+    networks:
+      - hadoop_network
+    command: /usr/local/bin/start-hadoop.sh
+
+networks:
+  hadoop_network:
+    driver: bridge
+
+volumes:
+  namenode_data:
+  datanode1_data:
+  datanode2_data:
